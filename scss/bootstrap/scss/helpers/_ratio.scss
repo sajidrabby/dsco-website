@@ -1,0 +1,41 @@
+/*
+ * Copyright © 2026 Sajid A. Rabby. All Rights Reserved.
+ *
+ * This stylesheet is part of an original HTML template created by
+ * Sajid A. Rabby.
+ *
+ * Use, modification, and commercial use are permitted under the
+ * applicable Sajid A. Rabby Free HTML Template License.
+ *
+ * Redistribution, resale, sublicensing, or distribution of this
+ * template as a standalone product is not permitted.
+ *
+ * License:
+ * https://sajidrabby.com
+ */
+ 
+
+.ratio {
+  position: relative;
+  width: 100%;
+
+  &::before {
+    display: block;
+    padding-top: var(--#{$variable-prefix}aspect-ratio);
+    content: "";
+  }
+
+  > * {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@each $key, $ratio in $aspect-ratios {
+  .ratio-#{$key} {
+    --#{$variable-prefix}aspect-ratio: #{$ratio};
+  }
+}
